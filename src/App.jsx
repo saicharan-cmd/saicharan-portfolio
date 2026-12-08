@@ -35,6 +35,14 @@ const portfolio = {
   ],
   projects: [
     {
+      name: 'FlowSense AI',
+      description: 'Built an AI-powered traffic-intelligence platform with an ANPR detection pipeline and a dashboard for detection records, camera-network monitoring, traffic analytics, vehicle search, and alerts.',
+      technologies: ['FastAPI', 'PostgreSQL', 'YOLOv8', 'EasyOCR', 'OpenCV'],
+      highlights: ['Number-plate detection and OCR from camera or video input', 'Camera monitoring across Hyderabad and Bhubaneswar', 'Dashboard and backend deployed on Render'],
+      url: 'https://github.com/laxmiprasanna188/flowsense-ai',
+      liveUrl: 'https://buildathon-dashboard.onrender.com/dashboard.html'
+    },
+    {
       name: 'BudgetApp',
       description: 'Designed a responsive budgeting application for managing budgets and transactions, with a focus on clarity and everyday usability.',
       highlights: ['Customizable categories', 'Spending insights for better tracking and visibility', 'Clear tracking and a simple budgeting workflow'],
@@ -261,12 +269,13 @@ function App() {
       </section>
 
       <section className={styles.section} id="projects" aria-labelledby="projects-title">
-        <Reveal><SectionHeader id="projects-title" number="05" eyebrow="Selected projects" title="Work shaped around everyday utility." copy="Two practical applications designed for simple, useful interactions." />
+        <Reveal><SectionHeader id="projects-title" number="05" eyebrow="Selected projects" title="Work shaped around everyday utility." copy="Three practical applications designed for simple, useful interactions." />
           <div className={styles.projectGrid}>{portfolio.projects.map((project, index) => <article className={styles.projectCard} key={project.name}>
             <div className={styles.projectTopline}><span>Project / 0{index + 1}</span><a href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} GitHub repository`}><Icon name="github" size={19} /></a></div>
             <div className={styles.projectContent}><h3>{project.name}</h3><p>{project.description}</p></div>
             {project.technologies && <div className={styles.projectTech} aria-label={`${project.name} technologies`}>{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>}
             <ul className={styles.projectHighlights}>{project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className={styles.projectLink}>View Live Demo <Icon name="arrow" size={16} /></a>}
             <a href={project.url} target="_blank" rel="noreferrer" className={styles.projectLink}>View on GitHub <Icon name="arrow" size={16} /></a>
           </article>)}</div>
         </Reveal>
