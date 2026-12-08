@@ -39,8 +39,8 @@ const portfolio = {
       description: 'Built an AI-powered traffic-intelligence platform with an ANPR detection pipeline and a dashboard for detection records, camera-network monitoring, traffic analytics, vehicle search, and alerts.',
       technologies: ['FastAPI', 'PostgreSQL', 'YOLOv8', 'EasyOCR', 'OpenCV'],
       highlights: ['Number-plate detection and OCR from camera or video input', 'Camera monitoring across Hyderabad and Bhubaneswar', 'Dashboard and backend deployed on Render'],
-      url: 'https://github.com/laxmiprasanna188/flowsense-ai',
-      liveUrl: 'https://buildathon-dashboard.onrender.com/dashboard.html'
+      url: 'https://github.com/saicharan-cmd/buildathon',
+      liveUrl: 'https://buildathon-dashboard.onrender.com/'
     },
     {
       name: 'BudgetApp',
