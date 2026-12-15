@@ -20,8 +20,8 @@ const portfolio = {
   skills: [
     { label: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'C', 'C++', 'Java'] },
     { label: 'Frameworks & Libraries', items: ['React', 'FastAPI', 'Flask', 'Streamlit'] },
-    { label: 'Databases', items: ['MongoDB', 'PostgreSQL'] },
-    { label: 'Tools & Version Control', items: ['Git', 'GitHub', 'Docker'] }
+    { label: 'Databases', items: ['MongoDB', 'PostgreSQL', 'Redis'] },
+    { label: 'Tools & Version Control', items: ['Git', 'GitHub', 'Docker', 'Kafka'] }
   ],
   developmentAreas: [
     { label: 'Frontend', detail: 'Responsive web interfaces using HTML, CSS, JavaScript, TypeScript, and React.' },
@@ -34,6 +34,14 @@ const portfolio = {
     { institution: 'Kendriya Vidyalaya, Karimnagar', detail: 'XII with Python' }
   ],
   projects: [
+    {
+      name: 'Evento',
+      description: 'Idempotent Event Processing Engine — Directly connected to events. Built and deployed an event-processing engine where duplicate submissions return the stored result instead of reprocessing, so a repeated payment event never creates a second business record.',
+      technologies: ['FastAPI', 'React', 'TypeScript', 'Kafka', 'PostgreSQL', 'Redis', 'Docker'],
+      highlights: ['Idempotent submission with duplicate detection (201 first, 200 duplicate)', 'Kafka-backed processing with retry, replay, and dead-letter handling', 'React/TypeScript dashboard with filters, event detail/result, health, and metrics'],
+      url: 'https://github.com/saicharan-cmd/evento',
+      liveUrl: 'https://evento-kiw2.onrender.com'
+    },
     {
       name: 'TrafficLens AI',
       description: 'Built an AI-powered traffic-intelligence platform with an ANPR detection pipeline and a dashboard for detection records, camera-network monitoring, traffic analytics, vehicle search, and alerts.',
@@ -269,7 +277,7 @@ function App() {
       </section>
 
       <section className={styles.section} id="projects" aria-labelledby="projects-title">
-        <Reveal><SectionHeader id="projects-title" number="05" eyebrow="Selected projects" title="Work shaped around everyday utility." copy="Three practical applications designed for simple, useful interactions." />
+        <Reveal><SectionHeader id="projects-title" number="05" eyebrow="Selected projects" title="Work shaped around everyday utility." copy="Four practical applications, from event processing to traffic intelligence." />
           <div className={styles.projectGrid}>{portfolio.projects.map((project, index) => <article className={styles.projectCard} key={project.name}>
             <div className={styles.projectTopline}><span>Project / 0{index + 1}</span><a href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} GitHub repository`}><Icon name="github" size={19} /></a></div>
             <div className={styles.projectContent}><h3>{project.name}</h3><p>{project.description}</p></div>
