@@ -19,13 +19,13 @@ const portfolio = {
   strengths: ['Responsive web applications', 'Backend APIs & CRUD operations', 'Clean, maintainable code'],
   skills: [
     { label: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'C', 'C++', 'Java'] },
-    { label: 'Frameworks & Libraries', items: ['React', 'FastAPI', 'Flask', 'Streamlit'] },
+    { label: 'Frameworks & Libraries', items: ['React', 'FastAPI', 'Django', 'DRF', 'Flask', 'Streamlit'] },
     { label: 'Databases', items: ['MongoDB', 'PostgreSQL', 'Redis'] },
     { label: 'Tools & Version Control', items: ['Git', 'GitHub', 'Docker', 'Kafka'] }
   ],
   developmentAreas: [
     { label: 'Frontend', detail: 'Responsive web interfaces using HTML, CSS, JavaScript, TypeScript, and React.' },
-    { label: 'Backend & APIs', detail: 'Application and REST API development using Python, FastAPI, and Flask.' },
+    { label: 'Backend & APIs', detail: 'Application and REST API development using Python, FastAPI, Django, DRF, and Flask.' },
     { label: 'Databases', detail: 'Database-backed applications using MongoDB and PostgreSQL, including CRUD-based data handling.' },
     { label: 'Development tools', detail: 'Git, GitHub, Docker, and Streamlit for development, version control, and application interfaces.' }
   ],
@@ -49,6 +49,14 @@ const portfolio = {
       highlights: ['Number-plate detection and OCR from camera or video input', 'Camera monitoring across Hyderabad and Bhubaneswar', 'Dashboard and backend deployed on Render'],
       url: 'https://github.com/saicharan-cmd/buildathon',
       liveUrl: 'https://buildathon-dashboard.onrender.com/'
+    },
+    {
+      name: 'CareBridge — Healthcare Backend',
+      description: 'Built and deployed a healthcare application with JWT authentication, patient and doctor management, and patient–doctor assignments, plus a dashboard frontend served by Django.',
+      technologies: ['Django', 'DRF', 'PostgreSQL', 'JWT', 'JavaScript'],
+      highlights: ['Login/register with JWT and one-tap demo login', 'Patient and doctor CRUD with search', 'Doctor assignments with duplicate assignments blocked'],
+      url: 'https://github.com/saicharan-cmd/healthcare-django-backend',
+      liveUrl: 'https://healthcare-backend-3r6q.onrender.com'
     },
     {
       name: 'BudgetApp',
@@ -277,7 +285,7 @@ function App() {
       </section>
 
       <section className={styles.section} id="projects" aria-labelledby="projects-title">
-        <Reveal><SectionHeader id="projects-title" number="05" eyebrow="Selected projects" title="Work shaped around everyday utility." copy="Four practical applications, from event processing to traffic intelligence." />
+        <Reveal><SectionHeader id="projects-title" number="05" eyebrow="Selected projects" title="Work shaped around everyday utility." copy="Five practical applications, from event processing to healthcare and traffic intelligence." />
           <div className={styles.projectGrid}>{portfolio.projects.map((project, index) => <article className={styles.projectCard} key={project.name}>
             <div className={styles.projectTopline}><span>Project / 0{index + 1}</span><a href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} GitHub repository`}><Icon name="github" size={19} /></a></div>
             <div className={styles.projectContent}><h3>{project.name}</h3><p>{project.description}</p></div>
