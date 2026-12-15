@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Personal portfolio website</strong><br>
-  A single-page React + Vite build with an editorial dark theme and a hand-written CSS Modules design system.
+  A single-page React + Vite build with a premium dark-glass theme, pointer-fine 3D tilt cards, and a hand-written CSS Modules design system.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 This repository contains my personal portfolio website — a single-page application that presents my **skills, projects, experience, education, certifications, and contact details**.
 
-The visual language is an editorial dark theme: Playfair Display for headings, DM Sans for body copy, and DM Mono for micro-labels, over a near-black surface with violet and mint accents. Colour, spacing, typography and layout are driven by a small set of CSS custom properties, so the whole site can be re-tuned from one place.
+The visual language is a premium dark-glass theme: Playfair Display for headings, DM Sans for body copy, and DM Mono for micro-labels, over a deep ink-navy surface with violet, cyan and mint gradient accents, subtle grid/orb lighting, a featured Evento project card, and tasteful 3D tilt with cursor spotlight on pointer-fine devices (disabled on touch and for reduced-motion). Colour, spacing, typography and layout are driven by a small set of CSS custom properties, so the whole site can be re-tuned from one place.
 
 Everything is static — no backend, no router, no state manager, no component library. Just React, CSS Modules and Vite.
 
@@ -92,8 +92,8 @@ The generated files are written to `dist/`, ready to be uploaded to any static h
 ```text
 dist/
 ├── assets/
-│   ├── index-*.js                          # ~240 KB minified (~74 KB gzipped)
-│   └── index-*.css                         # ~26 KB minified (~6 KB gzipped)
+│   ├── index-*.js                          # ~261 KB minified (~81 KB gzipped)
+│   └── index-*.css                         # ~38 KB minified (~8 KB gzipped)
 ├── favicon.svg
 ├── Saicharan_Peddapelli_Resume.pdf
 ├── machine-learning-foundation-certificate.pdf
@@ -142,9 +142,9 @@ npm run preview
 | — | Hero | `#top` | Brand mark |
 | 01 | About me | `#about` | About |
 | 02 | Technical toolkit | `#skills` | Skills |
-| 03 | Education | `#education` | Education |
+| 03 | Selected projects | `#projects` | Projects |
 | 04 | Hands-on experience | `#experience` | Work |
-| 05 | Selected projects | `#projects` | Projects |
+| 05 | Education | `#education` | Education |
 | 06 | Certifications & achievements | `#achievements` | Certifications |
 | — | Résumé | `#resume` | Résumé button |
 | — | Contact | `#contact` | Contact |
@@ -246,7 +246,7 @@ Every text/background pair used by the site was measured against WCAG 2.1 and cl
 ## ⚡ Performance
 
 * **Nothing beyond React** — no router, state manager, UI kit, icon package or animation library.
-* **Lean bundle** — ~240 KB JS / ~26 KB CSS minified, roughly **74 KB + 6 KB gzipped** in total.
+* **Lean bundle** — ~261 KB JS / ~38 KB CSS minified, roughly **81 KB + 8 KB gzipped** in total.
 * **Efficient runtime** — scroll reveals use one `IntersectionObserver` per revealed block that unobserves itself as soon as it is visible and disconnects on unmount; the header state uses a single passive `scroll` listener, and every other effect is CSS-only.
 * **Fonts** — three Google Fonts families requested with `preconnect` and `display=swap`, so text paints immediately with the fallback stack.
 * **No layout shift** — the page has no images at all; the only binary assets are the two PDFs and the SVG favicon.
@@ -255,7 +255,7 @@ Every text/background pair used by the site was measured against WCAG 2.1 and cl
 
 The design pass behind this version was verified rather than eyeballed:
 
-* **Layout audit at 13 viewport widths from 360px to 1440px** — no horizontal overflow at any width, and the document never exceeds the viewport.
+* **Layout audit at 12 viewport widths from 320px to 1920px** — no horizontal overflow at any width, and the document never exceeds the viewport.
 * **Continuous type scale** — the hero heading grows smoothly from ~56px at 360px to ~124px at 1440px, with no jump where a breakpoint sits.
 * **Single navigation flip** — the dropdown appears at exactly 860px and below, and the inline links return at 900px, so mid-size tablets never see a cramped nav row.
 * **Tap targets** — every interactive element is at least 44×44px in the `max-width: 700px` tier.
@@ -264,7 +264,7 @@ The design pass behind this version was verified rather than eyeballed:
 
 ## 🌐 Live Website
 
-**[saicharanpeddapelli.in](https://saicharanpeddapelli.in)**
+**[www.saicharanpeddapelli.in](https://www.saicharanpeddapelli.in)**
 
 ## 📌 Deployment
 
@@ -277,7 +277,7 @@ npm run build      # output is written to dist/
 
 * Upload (or serve) the contents of **`dist/`** — `index.html`, `assets/`, the PDFs and the favicon.
 * Because there is no client-side router — all navigation is in-page anchors — **no rewrite or redirect rules are needed**. An SPA fallback is optional.
-* The production site is served over HTTPS on the custom domain **https://saicharanpeddapelli.in**. The `dist/` folder is gitignored, so it is always generated by the build step rather than committed.
+* The production site is served over HTTPS on the custom domain **https://www.saicharanpeddapelli.in**. The `dist/` folder is gitignored, so it is always generated by the build step rather than committed.
 
 ## 📬 Contact
 
