@@ -212,10 +212,10 @@ function App() {
           <a className={styles.brand} href="#top" onClick={closeMenu} aria-label="Saicharan Peddapelli — top of page"><span className={styles.brandMark}>{portfolio.initials}</span><span className={styles.brandName}>Saicharan<span>.</span></span></a>
           <div id="primary-navigation" className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ''}`}>
             {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => { setActiveSection(id); closeMenu(); }} className={activeSection === id ? styles.navLinkActive : undefined} aria-current={activeSection === id ? 'location' : undefined}>{label}</a>)}
-            <a className={styles.mobileResume} href="/Saicharan_Peddapelli_Resume.pdf" download="Saicharan_Peddapelli_Resume.pdf" onClick={closeMenu}>Download résumé <Icon name="download" size={15} /></a>
+            <a className={styles.mobileResume} href="/Saicharan_Peddapelli_Resume.pdf" target="_blank" rel="noreferrer" onClick={closeMenu}>View Resume <Icon name="arrow" size={15} /></a>
           </div>
           <div className={styles.navActions}>
-            <a className={styles.resumeNav} href="/Saicharan_Peddapelli_Resume.pdf" download="Saicharan_Peddapelli_Resume.pdf">Résumé <Icon name="download" size={14} /></a>
+            <a className={styles.resumeNav} href="/Saicharan_Peddapelli_Resume.pdf" target="_blank" rel="noreferrer">View Resume <Icon name="arrow" size={14} /></a>
             <button type="button" className={styles.menuButton} onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation"><Icon name={menuOpen ? 'close' : 'menu'} size={22} /></button>
           </div>
         </nav>
@@ -229,7 +229,7 @@ function App() {
               <p className={styles.eyebrow}>Hello, I&apos;m</p>
               <h1 id="hero-heading">Saicharan<br /><span>Peddapelli.</span></h1>
               <p className={styles.heroLead}>Computer Science graduate building responsive web applications and backend APIs with React, FastAPI, and MongoDB.</p>
-              <div className={styles.heroButtons}><ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" variant="resume" download="Saicharan_Peddapelli_Resume.pdf">Download résumé</ButtonLink><ButtonLink href={`mailto:${portfolio.email}`} variant="secondary">Let&apos;s connect</ButtonLink></div>
+              <div className={styles.heroButtons}><ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" target="_blank">View Resume</ButtonLink><ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" variant="resume" download="Saicharan_Peddapelli_Resume.pdf">Download résumé</ButtonLink><ButtonLink href={`mailto:${portfolio.email}`} variant="secondary">Let&apos;s connect</ButtonLink></div>
             </div>
             <aside className={styles.heroCard} aria-label="Portfolio focus">
               <div className={styles.cardTopline}><Icon name="spark" size={17} /><span>Focus</span></div>
@@ -305,7 +305,7 @@ function App() {
       </section>
 
       <section className={styles.resumeSection} id="resume" aria-labelledby="resume-title">
-        <Reveal className={styles.resumePanel}><div><p className={styles.eyebrow}>Résumé</p><h2 id="resume-title">A closer look at my background.</h2><p>View the original résumé or save a copy for later.</p></div><div className={styles.resumeActions}><ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" variant="secondary" target="_blank">View résumé</ButtonLink><ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" variant="resume" download="Saicharan_Peddapelli_Resume.pdf">Download PDF</ButtonLink></div></Reveal>
+        <Reveal className={styles.resumePanel}><div><p className={styles.eyebrow}>Résumé</p><h2 id="resume-title">A closer look at my background.</h2><p>View the original résumé or save a copy for later.</p></div><div className={styles.resumeActions}><ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" variant="secondary" target="_blank">View Resume</ButtonLink><ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" variant="resume" download="Saicharan_Peddapelli_Resume.pdf">Download PDF</ButtonLink></div></Reveal>
       </section>
 
       <section className={styles.contactSection} id="contact" aria-labelledby="contact-title">
