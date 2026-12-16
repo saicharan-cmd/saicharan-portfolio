@@ -3,6 +3,10 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import styles from './App.module.css';
 
+// Works on both the custom domain (base '/') and GitHub Pages
+// (base '/saicharan-portfolio/'), so public files resolve either way.
+const resumeUrl = `${import.meta.env.BASE_URL}Saicharan_Peddapelli_Resume.pdf`;
+
 const portfolio = {
   name: 'Saicharan Peddapelli',
   initials: 'SP',
@@ -89,7 +93,7 @@ const portfolio = {
       certificateId: 'FSP/2023/2/9634940',
       category: 'Gold',
       score: '76 / 100 (76%)',
-      file: '/machine-learning-foundation-certificate.pdf'
+      file: `${import.meta.env.BASE_URL}machine-learning-foundation-certificate.pdf`
     }
   ]
 };
@@ -376,10 +380,10 @@ function App() {
             {navItems.map(([label, id]) => (
               <a key={id} href={`#${id}`} onClick={() => { setActiveSection(id); closeMenu(); }} className={activeSection === id ? styles.navLinkActive : undefined} aria-current={activeSection === id ? 'location' : undefined}>{label}</a>
             ))}
-            <a className={styles.mobileResume} href="/Saicharan_Peddapelli_Resume.pdf" target="_blank" rel="noreferrer" onClick={closeMenu}>View Resume <Icon name="arrow" size={15} /></a>
+            <a className={styles.mobileResume} href={resumeUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>View Resume <Icon name="arrow" size={15} /></a>
           </div>
           <div className={styles.navActions}>
-            <a className={styles.resumeNav} href="/Saicharan_Peddapelli_Resume.pdf" target="_blank" rel="noreferrer">View Resume <Icon name="arrow" size={14} /></a>
+            <a className={styles.resumeNav} href={resumeUrl} target="_blank" rel="noreferrer">View Resume <Icon name="arrow" size={14} /></a>
             <button ref={menuButtonRef} type="button" className={styles.menuButton} onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation">
               <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
             </button>
@@ -407,7 +411,7 @@ function App() {
                 deployed, live, and ready to explore.
               </p>
               <div className={styles.heroButtons}>
-                <ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" target="_blank">View Resume</ButtonLink>
+                <ButtonLink href={resumeUrl} target="_blank">View Resume</ButtonLink>
                 <ButtonLink href="#projects" variant="secondary">View projects</ButtonLink>
                 <ButtonLink href={`mailto:${portfolio.email}`} variant="ghost">Let&apos;s connect</ButtonLink>
               </div>
@@ -586,8 +590,8 @@ function App() {
             <p>View the résumé or save a copy for later.</p>
           </div>
           <div className={styles.resumeActions}>
-            <ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" variant="secondary" target="_blank">View Resume</ButtonLink>
-            <ButtonLink href="/Saicharan_Peddapelli_Resume.pdf" variant="resume" download="Saicharan_Peddapelli_Resume.pdf">Download PDF</ButtonLink>
+            <ButtonLink href={resumeUrl} variant="secondary" target="_blank">View Resume</ButtonLink>
+            <ButtonLink href={resumeUrl} variant="resume" download="Saicharan_Peddapelli_Resume.pdf">Download PDF</ButtonLink>
           </div>
         </Reveal>
       </section>
