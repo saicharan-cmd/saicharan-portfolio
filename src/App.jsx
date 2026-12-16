@@ -633,7 +633,7 @@ function App() {
           <span className={styles.brandMark}>{portfolio.initials}</span>
           <span className={styles.brandName}>Saicharan<span>.</span></span>
         </a>
-        <p>Designed around the details in Saicharan Peddapelli&apos;s résumé.</p>
+        <p>Made with ❤️ by Saicharan Peddapelli</p>
         <a href="#top" className={styles.toTop}>Back to top <Icon name="arrow" size={15} /></a>
       </footer>
 
