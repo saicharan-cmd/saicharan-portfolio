@@ -28,6 +28,7 @@ const systems = [
     liveUrl: 'https://evento-kiw2.onrender.com',
     githubUrl: 'https://github.com/saicharan-cmd/evento',
     stack: ['FastAPI', 'Kafka', 'PostgreSQL', 'Redis', 'React', 'TypeScript', 'Docker'],
+    heroLine: 'Duplicate-safe event processing with Kafka and Redis.',
     outcome: 'Processes each event once, even if it is sent again. A duplicate gets the saved result back, so no second record is created.',
     how:
       'FastAPI validates the request and checks the idempotency key. Kafka sends new events to a worker, PostgreSQL stores the result, and Redis limits abusive traffic. A React and TypeScript console lets you submit and inspect events.',
@@ -49,6 +50,7 @@ const systems = [
     liveUrl: 'https://buildathon-dashboard.onrender.com/',
     githubUrl: 'https://github.com/saicharan-cmd/buildathon',
     stack: ['FastAPI', 'PostgreSQL', 'YOLOv8', 'EasyOCR', 'OpenCV'],
+    heroLine: 'Number-plate detection and search from camera video.',
     outcome: 'Reads vehicle number plates from camera video and saves each detection, so plates can be searched by number, camera, and time.',
     how:
       'YOLOv8 finds vehicles and plates, EasyOCR reads the plate text, and FastAPI with PostgreSQL stores the result. The dashboard shows cameras, analytics, search, and alerts.',
@@ -70,6 +72,7 @@ const systems = [
     liveUrl: 'https://healthcare-backend-3r6q.onrender.com',
     githubUrl: 'https://github.com/saicharan-cmd/healthcare-django-backend',
     stack: ['Django', 'DRF', 'PostgreSQL', 'SimpleJWT', 'JavaScript'],
+    heroLine: 'JWT-secured patient and doctor records.',
     outcome: 'Only logged-in users can manage patients, doctors, and their assignments. The same assignment cannot be created twice.',
     how:
       'Django and DRF provide the API, SimpleJWT handles login, and PostgreSQL stores the records. Django also serves the dashboard for patients, doctors, assignments, and search.',
@@ -462,9 +465,9 @@ function App() {
                           <span className={styles.consoleIndex}>{system.index}</span>
                           <span className={styles.consoleMeta}>
                             <strong>{system.name}</strong>
-                            <small>{system.outcome}</small>
+                            <small>{system.heroLine}</small>
+                            <span className={styles.consoleStack}>{system.stack.slice(0, 3).join(' · ')}</span>
                           </span>
-                          <span className={styles.consoleStack}>{system.stack.slice(0, 3).join(' · ')}</span>
                           <Icon name="arrow" size={15} />
                         </a>
                       </li>
