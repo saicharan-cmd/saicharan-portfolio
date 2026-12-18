@@ -23,21 +23,18 @@ const systems = [
     id: 'evento',
     index: '01',
     name: 'Evento',
-    tagline: 'Idempotent Event Processing Engine',
+    tagline: 'Idempotent event processing',
     accent: '#a78bfa',
     liveUrl: 'https://evento-kiw2.onrender.com',
     githubUrl: 'https://github.com/saicharan-cmd/evento',
     stack: ['FastAPI', 'Kafka', 'PostgreSQL', 'Redis', 'React', 'TypeScript', 'Docker'],
-    outcome: 'Send the same event twice and it is processed only once. The second time, you get the saved result back — no duplicate record is created.',
-    proof: ['First time: 201, processed', 'Same event again: 200, saved result', 'Try it in the live demo'],
-    problem:
-      'Payment-style events get submitted twice — retries, double clicks, network hiccups. Process them twice and you get duplicate records and data nobody can trust.',
-    architecture:
-      'FastAPI accepts and validates events, Kafka carries them to a worker, PostgreSQL stores the result, and Redis rate-limits abuse. A React + TypeScript console lets you submit, filter, and inspect every event.',
-    hardParts: [
-      'Idempotency by design — first submission returns 201, a duplicate returns the stored result with 200. One business effect, verified live.',
-      'Failure handling — retry, replay, and dead-letter handling instead of silently dropping events.',
-      'Observability — health, readiness, and metrics exposed in the console and API.'
+    outcome: 'Processes each event once, even if it is sent again. A duplicate gets the saved result back, so no second record is created.',
+    how:
+      'FastAPI validates the request and checks the idempotency key. Kafka sends new events to a worker, PostgreSQL stores the result, and Redis limits abusive traffic. A React and TypeScript console lets you submit and inspect events.',
+    decisions: [
+      { title: 'Idempotent by design', text: 'First request returns 201 and is processed once. The same key again returns 200 with the stored result.' },
+      { title: 'Failures stay recoverable', text: 'Failed events are retried, can be replayed, and go to a dead-letter queue instead of being dropped.' },
+      { title: 'Easy to check', text: 'Health, readiness, and metrics are available in the API and the console.' }
     ],
     flow: ['Client', 'FastAPI', 'Kafka', 'Worker', 'PostgreSQL'],
     flowNote: 'Duplicate submission → stored result · 200 · no reprocessing',
@@ -47,21 +44,18 @@ const systems = [
     id: 'trafficlens',
     index: '02',
     name: 'TrafficLens AI',
-    tagline: 'ANPR Traffic-Intelligence Platform',
+    tagline: 'Number-plate detection and search',
     accent: '#38bdf8',
     liveUrl: 'https://buildathon-dashboard.onrender.com/',
     githubUrl: 'https://github.com/saicharan-cmd/buildathon',
     stack: ['FastAPI', 'PostgreSQL', 'YOLOv8', 'EasyOCR', 'OpenCV'],
-    outcome: 'It reads number plates from camera video and saves them, so you can search by plate, camera, and time.',
-    proof: ['Detects vehicles and plates', 'Reads the plate text', 'Search saved detections'],
-    problem:
-      'Traffic cameras produce video, not answers. The useful question — which plate, which camera, when — has to be extracted from frames and made searchable.',
-    architecture:
-      'YOLOv8 detects vehicles and plates, EasyOCR reads the plate text, and a FastAPI + PostgreSQL backend stores every detection. The dashboard surfaces camera status, analytics, vehicle search, and alerts.',
-    hardParts: [
-      'Detection + OCR pipeline that reads number plates from camera or video input.',
-      'Camera-network monitoring across Hyderabad and Bhubaneswar, with online/offline status.',
-      'Searchable detection records with filters, analytics, and alerts in one live dashboard.'
+    outcome: 'Reads vehicle number plates from camera video and saves each detection, so plates can be searched by number, camera, and time.',
+    how:
+      'YOLOv8 finds vehicles and plates, EasyOCR reads the plate text, and FastAPI with PostgreSQL stores the result. The dashboard shows cameras, analytics, search, and alerts.',
+    decisions: [
+      { title: 'Detection and OCR pipeline', text: 'Reads plates from camera or video input with YOLOv8, EasyOCR, and OpenCV.' },
+      { title: 'Camera monitoring', text: 'Shows online and offline cameras in Hyderabad and Bhubaneswar.' },
+      { title: 'Searchable records', text: 'Saved detections can be filtered and checked in the live dashboard.' }
     ],
     flow: ['Camera / Video', 'YOLOv8', 'EasyOCR', 'FastAPI', 'Dashboard'],
     flowNote: 'Frames in → searchable plate records out',
@@ -71,21 +65,18 @@ const systems = [
     id: 'carebridge',
     index: '03',
     name: 'CareBridge',
-    tagline: 'Healthcare Backend — Django + JWT',
+    tagline: 'Healthcare backend · Django and JWT',
     accent: '#6ee7cb',
     liveUrl: 'https://healthcare-backend-3r6q.onrender.com',
     githubUrl: 'https://github.com/saicharan-cmd/healthcare-django-backend',
     stack: ['Django', 'DRF', 'PostgreSQL', 'SimpleJWT', 'JavaScript'],
-    outcome: 'Only logged-in users can manage patient and doctor records, and the same assignment cannot be created twice.',
-    proof: ['Login required (JWT)', 'Duplicate assignment blocked', 'Demo data restores itself'],
-    problem:
-      'Healthcare records need strict access control: only authenticated users get in, and a patient–doctor assignment should never be created twice.',
-    architecture:
-      'A Django + DRF API with SimpleJWT authentication on PostgreSQL, plus a dashboard frontend served by Django — patients, doctors, assignments, and search in one deployed app.',
-    hardParts: [
-      'JWT register/login with a one-tap demo account, and unauthenticated requests rejected.',
-      'Duplicate patient–doctor assignments blocked at the API, verified live end to end.',
-      'Self-healing demo — sample data restores itself on demo login, so the public demo never stays emptied.'
+    outcome: 'Only logged-in users can manage patients, doctors, and their assignments. The same assignment cannot be created twice.',
+    how:
+      'Django and DRF provide the API, SimpleJWT handles login, and PostgreSQL stores the records. Django also serves the dashboard for patients, doctors, assignments, and search.',
+    decisions: [
+      { title: 'Login required', text: 'JWT register and login, with a one-tap demo account. Requests without login are rejected.' },
+      { title: 'Duplicates blocked', text: 'The API prevents the same patient–doctor assignment from being created twice.' },
+      { title: 'Demo restores itself', text: 'Sample data is restored on demo login, so visitor deletions do not stay.' }
     ],
     flow: ['Dashboard', 'Django / DRF', 'JWT Auth', 'PostgreSQL'],
     flowNote: 'Patient ⇄ Doctor · duplicates blocked',
@@ -183,17 +174,17 @@ function ArchitectureDiagram({ system }) {
           <div className={styles.branchCard}>
             <span>New event</span>
             <strong>201 → processed once</strong>
-            <small>Kafka worker stores the final result in PostgreSQL.</small>
+            <small>The worker stores the result in PostgreSQL.</small>
           </div>
           <div className={styles.branchCard}>
             <span>Duplicate event</span>
             <strong>200 → stored result</strong>
-            <small>Same idempotency key. No reprocessing. No second record.</small>
+            <small>Same key, saved result, no second record.</small>
           </div>
           <div className={styles.branchCard}>
             <span>Processing failure</span>
             <strong>Retry → replay → DLQ</strong>
-            <small>Failed events stay visible and recoverable.</small>
+            <small>Failed events stay visible and can be recovered.</small>
           </div>
         </div>
       ) : (
@@ -203,51 +194,49 @@ function ArchitectureDiagram({ system }) {
   );
 }
 
-function SystemCase({ system, flip }) {
+function SystemCase({ system }) {
   const featured = system.index === '01';
   return (
-    <Reveal as="article" className={`${styles.case} ${flip ? styles.caseFlip : ''} ${featured ? styles.caseFeatured : ''}`}>
+    <Reveal as="article" className={`${styles.case} ${featured ? styles.caseFeatured : ''}`}>
       <div className={styles.caseGlow} style={{ '--accent': system.accent }} aria-hidden="true" />
       <div className={styles.caseInner} style={{ '--accent': system.accent }} onPointerMove={spotlight}>
         <header className={styles.caseHead}>
-          <span className={styles.caseIndex}>{system.index}</span>
           <div className={styles.caseTitleBlock}>
-            <p className={styles.caseTagline}>{featured ? `Lead system · ${system.tagline}` : system.tagline}</p>
+            <p className={styles.caseTagline}>
+              {system.index} · {featured ? `Lead project · ${system.tagline}` : system.tagline}
+            </p>
             <h3>{system.name}</h3>
           </div>
           <span className={styles.liveBadge}><span className={styles.liveDot} aria-hidden="true" />Live</span>
         </header>
 
-        <div className={styles.outcomeStrip}>
-          <p><span>What it does</span>{system.outcome}</p>
-          <ul aria-label={`${system.name} highlights`}>
-            {system.proof.map((point) => <li key={point}><Icon name="check" size={14} />{point}</li>)}
-          </ul>
-        </div>
+        <p className={styles.caseSummary}>{system.outcome}</p>
 
         <div className={styles.caseGrid}>
           <div className={styles.caseCopy}>
             <div className={styles.caseBlock}>
-              <h4>The problem</h4>
-              <p>{system.problem}</p>
+              <h4>How it works</h4>
+              <p>{system.how}</p>
             </div>
             <div className={styles.caseBlock}>
-              <h4>Backend architecture</h4>
-              <p>{system.architecture}</p>
-            </div>
-            <div className={styles.caseBlock}>
-              <h4>The hard parts</h4>
-              <ul className={styles.hardList}>
-                {system.hardParts.map((part) => (
-                  <li key={part}><Icon name="check" size={15} /><span>{part}</span></li>
+              <h4>Key engineering decisions</h4>
+              <ul className={styles.decisionList}>
+                {system.decisions.map((decision) => (
+                  <li key={decision.title}>
+                    <Icon name="check" size={15} />
+                    <span><strong>{decision.title}.</strong> {decision.text}</span>
+                  </li>
                 ))}
               </ul>
             </div>
           </div>
           <div className={styles.caseVisual}>
             <ArchitectureDiagram system={system} />
-            <div className={styles.stackChips} aria-label={`${system.name} stack`}>
-              {system.stack.map((tech) => <span key={tech}>{tech}</span>)}
+            <div>
+              <p className={styles.stackLabel}>Stack</p>
+              <div className={styles.stackChips} aria-label={`${system.name} stack`}>
+                {system.stack.map((tech) => <span key={tech}>{tech}</span>)}
+              </div>
             </div>
           </div>
         </div>
@@ -265,10 +254,9 @@ function SystemCase({ system, flip }) {
   );
 }
 
-function SectionHead({ index, eyebrow, title, copy }) {
+function SectionHead({ eyebrow, title, copy, accent }) {
   return (
-    <Reveal className={styles.sectionHead}>
-      <span className={styles.sectionIndex} aria-hidden="true">{index}</span>
+    <Reveal className={`${styles.sectionHead} ${accent ? styles[`accent-${accent}`] : ''}`}>
       <div>
         <p className={styles.eyebrow}>{eyebrow}</p>
         <h2>{title}</h2>
@@ -501,14 +489,13 @@ function App() {
         {/* ---------- WORK ---------- */}
         <section className={styles.section} id="work" tabIndex={-1} aria-labelledby="work-title">
           <SectionHead
-            index="01"
-            eyebrow="Selected work"
+            accent="work" eyebrow="Selected work"
             title="Three live systems you can open now."
             copy="Start with Evento, the lead system. Every project below has a live demo, source code, architecture, and the engineering decisions behind it."
           />
           <div className={styles.caseList}>
-            {systems.map((system, i) => (
-              <SystemCase key={system.id} system={system} flip={i % 2 === 1} />
+            {systems.map((system) => (
+              <SystemCase key={system.id} system={system} />
             ))}
           </div>
           <Reveal>
@@ -527,8 +514,7 @@ function App() {
         {/* ---------- SKILLS ---------- */}
         <section className={styles.section} id="skills" aria-labelledby="skills-title">
           <SectionHead
-            index="02"
-            eyebrow="Technical toolkit"
+            accent="skills" eyebrow="Technical toolkit"
             title="The stack behind the systems."
             copy="APIs, data, messaging, and failure handling — with React and TypeScript frontends so each system ships as a complete product."
           />
@@ -538,7 +524,6 @@ function App() {
                 <article className={styles.skillCard} onPointerMove={spotlight}>
                   <div className={styles.skillHead}>
                     <h3>{group.label}</h3>
-                    <span>0{i + 1}</span>
                   </div>
                   <div className={styles.tags}>
                     {group.items.map((item) => <span key={item}>{item}</span>)}
@@ -551,7 +536,7 @@ function App() {
 
         {/* ---------- ABOUT ---------- */}
         <section className={styles.section} id="about" aria-labelledby="about-title">
-          <SectionHead index="03" eyebrow="About" title="Complete systems, from API to deployment." />
+          <SectionHead accent="about" eyebrow="About" title="Complete systems, from API to deployment." />
           <div className={styles.aboutGrid}>
             <Reveal className={styles.aboutCopy}>
               <p className={styles.aboutLead}>
@@ -598,8 +583,8 @@ function App() {
 
         {/* ---------- CONTACT ---------- */}
         <section className={styles.contactSection} id="contact" aria-labelledby="contact-title">
-          <Reveal className={styles.contactHead}>
-            <p className={styles.eyebrow}>04 · Contact</p>
+          <Reveal className={`${styles.contactHead} ${styles['accent-contact']}`}>
+            <p className={styles.eyebrow}>Contact</p>
             <h2 id="contact-title">Hiring a Python backend developer?<br /><span className={styles.gradText}>Let’s talk.</span></h2>
             <p>Looking for a Python backend developer who ships complete, deployed systems? Let’s talk.</p>
             <a className={styles.contactEmail} href={`mailto:${profile.email}`}>
